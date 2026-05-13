@@ -1,0 +1,260 @@
+/* Tic-Tac-Toe Game CSS */
+
+.tictactoe_container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.tictactoe_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.tictactoe_player_info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.tictactoe_player_avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.tictactoe_player_name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tictactoe_vs_text {
+    font-size: 12px;
+    color: #999;
+}
+
+.tictactoe_board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: #333;
+    padding: 5px;
+    border-radius: 4px;
+    margin: 20px 0;
+    aspect-ratio: 1;
+}
+
+.tictactoe_cell {
+    background: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    color: #333;
+}
+
+.tictactoe_cell:hover:not(:disabled) {
+    background: #f5f5f5;
+    transform: scale(0.98);
+}
+
+.tictactoe_cell:disabled {
+    cursor: not-allowed;
+}
+
+.tictactoe_cell.x {
+    color: #3498db;
+    font-weight: bold;
+}
+
+.tictactoe_cell.o {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.tictactoe_status {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    min-height: 30px;
+}
+
+.tictactoe_status.x_turn {
+    color: #3498db;
+}
+
+.tictactoe_status.o_turn {
+    color: #e74c3c;
+}
+
+.tictactoe_status.game_over {
+    background: #d4edda;
+    color: #155724;
+}
+
+.tictactoe_controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.tictactoe_btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.tictactoe_btn_primary {
+    background: #3498db;
+    color: white;
+}
+
+.tictactoe_btn_primary:hover {
+    background: #2980b9;
+}
+
+.tictactoe_btn_secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.tictactoe_btn_secondary:hover {
+    background: #7f8c8d;
+}
+
+/* Players List */
+.tictactoe_players_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.tictactoe_player_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+}
+
+.tictactoe_player_item_left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tictactoe_player_avatar_small {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.tictactoe_player_details {
+    display: flex;
+    flex-direction: column;
+}
+
+.tictactoe_player_name_small {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.tictactoe_player_status {
+    font-size: 12px;
+    color: #27ae60;
+}
+
+/* Statistics */
+.tictactoe_stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.tictactoe_stat_item {
+    text-align: center;
+}
+
+.tictactoe_stat_label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.tictactoe_stat_value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.tictactoe_stat_value.wins {
+    color: #27ae60;
+}
+
+.tictactoe_stat_value.losses {
+    color: #e74c3c;
+}
+
+.tictactoe_stat_value.draws {
+    color: #f39c12;
+}
+
+/* Loading Animation */
+.tictactoe_loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    animation: tictactoe_spin 1s linear infinite;
+}
+
+@keyframes tictactoe_spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .tictactoe_board {
+        min-height: 250px;
+    }
+    
+    .tictactoe_cell {
+        min-height: 50px;
+        font-size: 20px;
+    }
+    
+    .tictactoe_stats {
+        grid-template-columns: 1fr;
+    }
+}
